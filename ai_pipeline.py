@@ -3,7 +3,7 @@ import json
 from typing import Dict, List
 from openai import OpenAI
 
-# DeepSeek usa el mismo SDK que OpenAI, solo cambiamos la URL base
+# DeepSeek usa el mismo SDK que OpenAI
 client = OpenAI(
     api_key=os.getenv("DEEPSEEK_API_KEY"),
     base_url="https://api.deepseek.com"
@@ -52,7 +52,7 @@ Respond in this exact JSON format:
 
 def process_article_with_ai(article_data: Dict) -> Dict:
     response = client.chat.completions.create(
-        model="deepseek-chat",  # DeepSeek-V3
+        model="deepseek-chat",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": SUMMARY_PROMPT.format(
